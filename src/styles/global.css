@@ -325,7 +325,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .receipt-head { display: flex; justify-content: space-between; font-weight: 800; letter-spacing: .12em; font-size: .8rem; padding: 6px 0 10px; border-bottom: 2px dashed #c9c3e6; margin-bottom: 8px; }
 .receipt-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; color: #5b5480; text-align: left; }
 .receipt-row b { color: #1a1633; text-align: right; }
-.big-stamp { display: inline-block; margin: 12px auto 2px; border: 4px solid #22a06b; color: #22a06b; padding: 6px 12px; font-family: var(--mono); font-weight: 900; font-size: 1.15rem; letter-spacing: .1em; border-radius: 10px; mix-blend-mode: multiply; pointer-events: none; }
+.big-stamp { display: inline-block; max-width: 90%; margin: 16px auto 4px; border: 4px solid #22a06b; color: #22a06b; padding: 6px 12px; font-family: var(--mono); font-weight: 900; font-size: 1.15rem; letter-spacing: .1em; border-radius: 10px; mix-blend-mode: multiply; pointer-events: none; }
 .rate { margin-top: 14px; padding-top: 12px; border-top: 2px dashed #c9c3e6; }
 .stars { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
 .stars button { background: none; border: 0; font-size: 2.2rem; color: #d8d3ee; padding: 0 2px; transition: transform .15s, color .15s; }
@@ -374,3 +374,5 @@ a.btn { text-decoration: none; display: inline-grid; place-items: center; }
 @media (max-width: 600px) {
   .door-label { white-space: normal; width: max-content; max-width: 128px; font-size: .7rem; line-height: 1.2; padding: 6px 10px; text-align: center; }
 }
+
+@media (max-width: 600px) { .big-stamp { font-size: .9rem; padding: 5px 10px; letter-spacing: .06em; } }

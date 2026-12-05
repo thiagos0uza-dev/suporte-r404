@@ -55,8 +55,12 @@ export const cam = {
   },
 }
 
+/** Câmera atual (usada para enquadrar a polaroid). */
+export let rigCamera: THREE.Camera | null = null
+
 export function CameraRig() {
   const { camera, gl, size } = useThree()
+  rigCamera = camera
   const drag = useRef<{ x: number; start: number } | null>(null)
   const tmp = useRef(new THREE.Vector3())
 

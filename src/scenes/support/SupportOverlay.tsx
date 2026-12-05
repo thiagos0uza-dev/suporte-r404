@@ -314,7 +314,7 @@ function ClosingCard({ num, mood, step, stars, status }: Closing) {
           <span>custo</span>
           <b>R$ 0,00</b>
         </div>
-        <motion.div className="big-stamp" initial={{ scale: 3, opacity: 0, rotate: -30 }} animate={{ scale: 1, opacity: 1, rotate: -12 }} transition={{ type: 'spring', stiffness: 400, damping: 14 }}>
+        <motion.div className="big-stamp" initial={{ scale: 3, opacity: 0, rotate: -30 }} animate={{ scale: 1, opacity: 1, rotate: -5 }} transition={{ type: 'spring', stiffness: 400, damping: 14 }}>
           {(status ?? 'resolvido').toUpperCase()}
         </motion.div>
         {step !== 'stamp' && (

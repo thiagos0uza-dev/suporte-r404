@@ -2,7 +2,8 @@ import { audioPrefs, people, solutions as S, support as T, type SolutionId } fro
 import { useGame, type Prop, type RobotAnim } from '../../game/state/store'
 import { ui } from '../../game/state/ui'
 import { ask, emit, moveRobot, reduced, robot, run, say, until, wait } from '../../game/interactions/director'
-import { cam } from '../../three/cameraRig'
+import * as THREE from 'three'
+import { cam, rigCamera } from '../../three/cameraRig'
 import { DOOR_POS, type RoomId } from './rooms'
 import { music, sfx } from '../../audio/sound'
 
@@ -463,9 +464,17 @@ async function snapshot(): Promise<string | null> {
   await new Promise((r) => requestAnimationFrame(() => r(null)))
   const c = document.querySelector('.stage canvas') as HTMLCanvasElement | null
   if (!c || !c.width) return null
-  const side = Math.min(c.width, c.height) * 0.9
-  const sx = (c.width - side) / 2
-  const sy = Math.max(0, (c.height - side) / 2 - c.height * 0.02)
+  // centraliza o recorte no robô (funciona em tela deitada e em pé)
+  let cx = c.width / 2
+  let cy = c.height / 2
+  if (rigCamera) {
+    const v = new THREE.Vector3(SPOT.hub[0], 1.45, SPOT.hub[2]).project(rigCamera)
+    cx = ((v.x + 1) / 2) * c.width
+    cy = ((1 - v.y) / 2) * c.height
+  }
+  const side = Math.min(c.width, c.height) * 0.92
+  const sx = Math.min(Math.max(0, cx - side / 2), c.width - side)
+  const sy = Math.min(Math.max(0, cy - side / 2), c.height - side)
   const out = document.createElement('canvas')
   out.width = out.height = 540
   const ctx = out.getContext('2d')!
