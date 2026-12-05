@@ -475,7 +475,7 @@ export function Door3D({ kind, label, active, ...p }: G & { kind: 'yes' | 'no'; 
       </mesh>
       <pointLight position={[0, 1.4, 0.6]} color={color} intensity={active ? 3 : 0} distance={3} />
       {active && (
-        <Html position={[0, 2.95, 0]} center zIndexRange={[20, 10]}>
+        <Html position={[kind === 'yes' ? -0.15 : 0.15, kind === 'yes' ? 2.75 : 3.35, 0]} center zIndexRange={[20, 10]}>
           <button className={`door-label ${kind}`} onClick={() => click()} data-testid={`door-${kind}`}>
             {label}
           </button>

@@ -370,3 +370,7 @@ a.btn { text-decoration: none; display: inline-grid; place-items: center; }
 .room-plate .mono { color: var(--gold); letter-spacing: .2em; text-transform: uppercase; }
 .room-plate .small { color: var(--muted); }
 .moo-bubble { background: #fff; color: #1a1633; padding: 10px 16px; border-radius: 18px; font-weight: 900; font-size: 1.1rem; white-space: nowrap; animation: pop .35s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 8px 20px -6px #000; }
+
+@media (max-width: 600px) {
+  .door-label { white-space: normal; width: max-content; max-width: 128px; font-size: .7rem; line-height: 1.2; padding: 6px 10px; text-align: center; }
+}
